@@ -75,7 +75,6 @@ extension SceneController: UIWindowSceneDelegate {
       guard let navigator = tabBarController.navigator(for: tab) else { continue }
 
       navigator.rootViewController.setNavigationBarHidden(true, animated: false)
-      navigator.modalRootViewController.setNavigationBarHidden(true, animated: false)
     }
   }
 

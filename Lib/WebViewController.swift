@@ -66,9 +66,9 @@ final class WebViewController: HotwireWebViewController, UIGestureRecognizerDele
     }
   }
 
-  // 以 modal 呈现的页面（即表单页）：右上角放「关闭」，替代 submit
+  // 以 modal 呈现的页面：右上角放「关闭」，替代 submit
   private func addModalCloseButtonIfNeeded() {
-    if self.initialVisitableURL.path != "/bluetooth/menus" { return }
+    guard let navigator, navigationController === navigator.modalRootViewController else { return }
 
     navigationItem.rightBarButtonItem = UIBarButtonItem(
       barButtonSystemItem: .close,
