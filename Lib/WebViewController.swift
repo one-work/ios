@@ -56,8 +56,14 @@ final class WebViewController: HotwireWebViewController, UIGestureRecognizerDele
   override func viewDidDisappear(_ animated: Bool) {
     super.viewDidDisappear(animated)
 
-    if self.initialVisitableURL.path == "/bluetooth/menus" {
-      navigator?.externalSession.session.reload() // 会触发 main + modal session 刷新（使用库的 API）
+    if initialVisitableURL.path == "/bluetooth/menus",
+       let navigator,
+       let underlyingViewController = navigator.rootViewController.topViewController as? WebViewController {
+      if underlyingViewController.isExternal {
+        navigator.externalSession.session.reload()
+      } else {
+        navigator.session.reload()
+      }
     }
   }
 
