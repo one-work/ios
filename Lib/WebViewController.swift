@@ -21,6 +21,20 @@ final class WebViewController: HotwireWebViewController, UIGestureRecognizerDele
 
   override func viewWillAppear(_ animated: Bool) {
     super.viewWillAppear(animated)
+    restoreInteractivePopGestureIfNeeded()
+  }
+
+  // 主栈隐藏导航栏后系统会禁用侧滑返回手势，需要手动恢复（modal 栈导航栏可见，无需处理）
+  private func restoreInteractivePopGestureIfNeeded() {
+    guard navigationController !== navigator?.modalRootViewController else { return }
+    navigationController?.interactivePopGestureRecognizer?.isEnabled = true
+    navigationController?.interactivePopGestureRecognizer?.delegate = self
+  }
+
+  func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+    // 栈底不响应侧滑，避免手势进行中卡死
+    guard gestureRecognizer === navigationController?.interactivePopGestureRecognizer else { return true }
+    return navigationController?.viewControllers.count ?? 0 > 1
   }
 
   override func viewDidLayoutSubviews() {
